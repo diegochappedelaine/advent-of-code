@@ -17,7 +17,7 @@
     "url": "https://github.com/diegochappedelaine/advent-of-code"
   },
   "devDependencies": {
-    "@manypkg/cli": "^0.21.1",
+    "@manypkg/cli": "^0.25.1",
     "@typescript-eslint/eslint-plugin": "^8.65.0",
     "bun-types": "latest",
     "eslint": "^10.8.0",
