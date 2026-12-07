@@ -7,7 +7,6 @@ const input = await file.text();
 // PART 2
 
 const report = input.split("\n").map((sequence) => sequence.split(""));
-const bitCount = report[0].length;
 
 const zero = "0";
 const one = "1";
@@ -36,17 +35,17 @@ const getLeastCommon = (input: Report, index: number): string => {
   return ones >= zeros ? zero : one;
 };
 
-const calculateValue = (input: Report, size: number, digitCounter: DigitsCounter, index = 0): Sequence => {
+const calculateValue = (input: Report, digitCounter: DigitsCounter, index = 0): Sequence => {
   if (input.length === 1) return input[0];
 
   const valueCheck = digitCounter(input, index);
   const result = input.filter((sequence) => sequence[index] === valueCheck);
-  return calculateValue(result, size, digitCounter, index + 1);
+  return calculateValue(result, digitCounter, index + 1);
 };
 
 const getLifeSupportRating = (input: Report): number => {
-  const oxygen = calculateValue(input, bitCount, getMostCommon).join("");
-  const co2 = calculateValue(input, bitCount, getLeastCommon).join("");
+  const oxygen = calculateValue(input, getMostCommon).join("");
+  const co2 = calculateValue(input, getLeastCommon).join("");
 
   const oxygenRate = binaryToInt(oxygen);
   const co2Rate = binaryToInt(co2);
