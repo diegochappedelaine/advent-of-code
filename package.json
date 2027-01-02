@@ -21,7 +21,7 @@
     "bun-types": "latest",
     "husky": "^9.1.7",
     "only-allow": "^1.2.1",
-    "oxfmt": "^0.82.0",
+    "oxfmt": "^0.85.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "*"
